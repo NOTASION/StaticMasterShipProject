@@ -54,7 +54,8 @@
   /* Typography */
   --font-en-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
   --font-en-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-fa-serif: "Vazirmatn", "Tahoma", "IRANSerif", serif;
+
+  --font-fa-serif: "Noto Kufi Arabic", sans-serif;
   --font-fa-sans: "Vazirmatn", "Tahoma", sans-serif;
 
   /* Spacing (8px system) */
@@ -109,9 +110,21 @@ html[lang="fa"] body {
   font-size: 16px;
 }
 html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3,
-html[lang="fa"] .serif, html[lang="fa"] .display {
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3,
+html[lang="fa"] .serif,
+html[lang="fa"] .display {
   font-family: var(--font-fa-serif);
   font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+/* New */
+html[lang="fa"] .latin {
+  font-family: var(--font-en-sans);
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* ---- Layout primitives ---- */
@@ -310,26 +323,58 @@ html[lang="fa"] .nav-name { font-family: var(--font-fa-serif); }
   gap: var(--sp-2);
   flex-shrink: 0;
 }
+/* ---- Language Switch Button ---- */
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.5rem;
+
+  min-height: 38px;
   padding: 0.45rem 0.85rem;
+
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: 4px;
+
   font-size: 0.82rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+
   color: var(--ink-700);
-  background: transparent;
-  cursor: pointer;
-  transition: all var(--transition);
+  background: rgba(244, 247, 251, 0.75);
+
+  box-shadow: var(--shadow-sm);
   text-decoration: none;
+
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform 160ms ease;
 }
+
 .lang-switch:hover {
-  border-color: var(--accent);
   color: var(--accent);
+  background: var(--navy-50);
+  border-color: var(--steel-400);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
-.lang-switch svg { width: 15px; height: 15px; }
+
+.lang-switch:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.lang-switch svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 240ms ease;
+}
+
+.lang-switch:hover svg {
+  transform: rotate(8deg);
+}
 
 .nav-toggle {
   display: none;
@@ -385,6 +430,17 @@ html[lang="fa"] .nav-name { font-family: var(--font-fa-serif); }
 .mobile-menu .lang-switch-mobile {
   margin-top: var(--sp-3);
   align-self: flex-start;
+
+  display: inline-flex;
+  justify-content: center;
+  width: fit-content;
+
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 4px;
+
+  background: var(--paper);
 }
 
 /* ============================================================
@@ -833,8 +889,6 @@ html[lang="fa"] .pub-year { font-family: var(--font-fa-serif); }
 .muted { color: var(--ink-500); }
 .divider { height: 1px; background: var(--line); margin: var(--sp-5) 0; }
 
-/* ---- RTL fine-tuning ---- */
-html[dir="rtl"] .lang-switch svg { transform: scaleX(-1); }
 
 /* Focus visible */
 :focus-visible {
@@ -1650,4 +1704,263 @@ html[lang="fa"] .pub-year-heading { font-family: var(--font-fa-serif); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
+}
+
+
+/* ============================================================
+   Language Page Transition
+   ============================================================ */
+
+body.page-enter main,
+body.page-enter footer {
+  animation: language-page-enter 360ms
+    cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+body.page-leaving main,
+body.page-leaving footer {
+  opacity: 0;
+  transform: translateY(7px);
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+@keyframes language-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  body.page-enter main,
+  body.page-enter footer,
+  body.page-leaving main,
+  body.page-leaving footer {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+    Mobile Navigation Animation
+   ============================================================ */
+
+@media (max-width: 860px) {
+
+  /* ---- Hamburger Button ---- */
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+
+    background: transparent;
+    color: var(--ink-800);
+
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      transform 180ms ease;
+  }
+
+  .nav-toggle:hover {
+    background: var(--navy-50);
+    border-color: var(--steel-400);
+    color: var(--accent);
+  }
+
+  .nav-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Three-line icon */
+
+  .menu-icon {
+    position: relative;
+    display: block;
+
+    width: 20px;
+    height: 16px;
+  }
+
+  .menu-icon span {
+    position: absolute;
+    inset-inline-start: 0;
+
+    width: 20px;
+    height: 2px;
+
+    background: currentColor;
+    border-radius: 2px;
+
+    transform-origin: center;
+
+    transition:
+      top 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 160ms ease;
+  }
+
+  .menu-icon span:nth-child(1) {
+    top: 1px;
+  }
+
+  .menu-icon span:nth-child(2) {
+    top: 7px;
+  }
+
+  .menu-icon span:nth-child(3) {
+    top: 13px;
+  }
+
+  /* Hamburger → X */
+
+  .nav-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) {
+    top: 7px;
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+
+  .nav-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) {
+    top: 7px;
+    transform: rotate(-45deg);
+  }
+
+
+  /* ---- Mobile Menu Entrance / Exit ---- */
+
+  .mobile-menu {
+    display: flex;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(-14px);
+
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    transition:
+      opacity 240ms ease,
+      transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      visibility 0s linear 360ms;
+  }
+
+  .mobile-menu.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    transition:
+      opacity 240ms ease,
+      transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      visibility 0s;
+  }
+
+
+  /* ---- Staggered Menu Links ---- */
+
+  .mobile-menu.open > a {
+    animation: mobile-menu-item-in 320ms
+      cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .mobile-menu.open > a:nth-child(1) {
+    animation-delay: 35ms;
+  }
+
+  .mobile-menu.open > a:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .mobile-menu.open > a:nth-child(3) {
+    animation-delay: 85ms;
+  }
+
+  .mobile-menu.open > a:nth-child(4) {
+    animation-delay: 110ms;
+  }
+
+  .mobile-menu.open > a:nth-child(5) {
+    animation-delay: 135ms;
+  }
+
+  .mobile-menu.open > a:nth-child(6) {
+    animation-delay: 160ms;
+  }
+
+  .mobile-menu.open > a:nth-child(7) {
+    animation-delay: 185ms;
+  }
+
+  .mobile-menu.open > a:nth-child(8) {
+    animation-delay: 210ms;
+  }
+
+  .mobile-menu.open > a:nth-child(9) {
+    animation-delay: 235ms;
+  }
+
+}
+
+
+/* ---- Menu Item Animation ---- */
+
+@keyframes mobile-menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ---- Reduced Motion Accessibility ---- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nav-toggle,
+  .menu-icon span,
+  .mobile-menu,
+  .mobile-menu.open,
+  .mobile-menu.open > a {
+    animation: none !important;
+    transition: none !important;
+  }
+
 }

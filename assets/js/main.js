@@ -96,6 +96,61 @@
     }
   });
 
+
+  // ---- Smooth language navigation ----
+
+  var prefersReducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Animate page entrance
+  if (!prefersReducedMotion) {
+    document.body.classList.add("page-enter");
+
+    // Handle language switch links
+    document.querySelectorAll("a.lang-switch[href]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+
+        // Preserve normal browser behaviors
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          link.target === "_blank" ||
+          link.hasAttribute("download")
+        ) {
+          return;
+        }
+
+        var targetUrl = new URL(link.href, window.location.href);
+
+        if (targetUrl.origin !== window.location.origin) {
+          return;
+        }
+
+        event.preventDefault();
+
+        // Start exit animation
+        document.body.classList.add("page-leaving");
+
+        // Navigate after animation
+        window.setTimeout(function () {
+          window.location.assign(targetUrl.href);
+        }, 190);
+      });
+    });
+  }
+
+  // Restore page visibility when returning from browser cache
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      document.body.classList.remove("page-leaving");
+    }
+  });
+
+
   // ---- Current year in footer ----
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
