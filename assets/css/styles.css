@@ -2003,3 +2003,161 @@ body.page-leaving footer {
   }
 
 }
+
+/* ============================================================
+   SITE PRELOADER
+   ============================================================ */
+
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--navy-900);
+  color: var(--white);
+
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+
+  transition:
+    opacity 450ms ease,
+    visibility 0s linear 0ms;
+}
+
+/* Preloader Content */
+
+.site-preloader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 18px;
+  text-align: center;
+
+  padding: 24px;
+}
+
+/* KNTU Logo */
+
+.site-preloader__logo {
+  width: 76px;
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  color: #ffffff;
+
+  font-family: var(--font-en-sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Name */
+
+.site-preloader__name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 600;
+
+  color: #ffffff;
+}
+
+/* Loading Text */
+
+.site-preloader__status {
+  font-family: var(--font-en-sans);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+
+  letter-spacing: 0.4px;
+}
+
+/* Language Visibility */
+
+html[lang^="fa"] .site-preloader__status-en {
+  display: none;
+}
+
+html[lang^="en"] .site-preloader__status-fa {
+  display: none;
+}
+
+.site-preloader__status-fa {
+  font-family: var(--font-fa-sans);
+  letter-spacing: 0;
+}
+
+/* Loading Track */
+
+.site-preloader__track {
+  width: 145px;
+  height: 2px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  overflow: hidden;
+  position: relative;
+}
+
+.site-preloader__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 40%;
+  height: 100%;
+
+  background: var(--navy-300);
+
+  animation: preloader-loading 1.3s
+    cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Loading Animation */
+
+@keyframes preloader-loading {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(370%);
+  }
+}
+
+/* Hide Preloader */
+
+.site-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 450ms ease,
+    visibility 0s linear 450ms;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader,
+  .site-preloader__bar {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .site-preloader__bar {
+    width: 100%;
+    transform: none;
+  }
+}

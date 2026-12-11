@@ -3,6 +3,184 @@
    ============================================================ */
 (function () {
   "use strict";
+  
+  // ---- Site Preloader ----
+
+  var preloader = document.querySelector(".site-preloader");
+
+  if (preloader) {
+
+    var navigationStarted = false;
+    var preloaderFallback = null;
+
+    // Show Preloader
+    function showPreloader() {
+
+      navigationStarted = true;
+
+      preloader.classList.remove("is-hidden");
+
+    }
+
+    // Hide Preloader
+    function hidePreloader() {
+
+      if (navigationStarted) return;
+
+      preloader.classList.add("is-hidden");
+
+      if (preloaderFallback) {
+        window.clearTimeout(preloaderFallback);
+      }
+
+    }
+
+    // Wait for page resources
+    var pageLoaded = new Promise(function (resolve) {
+
+      if (document.readyState === "complete") {
+        resolve();
+      } else {
+        window.addEventListener("load", resolve, {
+          once: true
+        });
+      }
+
+    });
+
+    // Wait for fonts
+    var fontsLoaded =
+      document.fonts && document.fonts.ready
+        ? document.fonts.ready.catch(function () {})
+        : Promise.resolve();
+
+    // Hide after everything is ready
+    Promise.all([pageLoaded, fontsLoaded]).then(
+      hidePreloader
+    );
+
+    // Safety fallback
+    preloaderFallback = window.setTimeout(
+      hidePreloader,
+      10000
+    );
+
+
+    // ==================================
+    // INSTANT NAVIGATION LOADING
+    // ==================================
+
+    document.addEventListener("click", function (event) {
+
+      // Ignore modified clicks and non-left clicks
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      var target = event.target;
+
+      if (target && target.nodeType !== 1) {
+        target = target.parentElement;
+      }
+
+      var link = target && target.closest
+        ? target.closest("a[href]")
+        : null;
+
+      if (!link) return;
+
+      // Ignore downloads
+      if (link.hasAttribute("download")) return;
+
+      // Ignore links that open a new tab/window
+      var linkTarget = link.getAttribute("target");
+
+      if (
+        linkTarget &&
+        linkTarget.toLowerCase() !== "_self"
+      ) {
+        return;
+      }
+
+      // Get destination URL
+      var destination;
+
+      try {
+        destination = new URL(
+          link.href,
+          window.location.href
+        );
+      } catch (error) {
+        return;
+      }
+
+      // Only handle same-origin navigation
+      if (
+        destination.origin !== window.location.origin
+      ) {
+        return;
+      }
+
+      // Ignore same-page anchor navigation
+      if (
+        destination.pathname === window.location.pathname &&
+        destination.search === window.location.search
+      ) {
+        return;
+      }
+
+      // Prevent immediate browser navigation
+      event.preventDefault();
+
+      // Show loading screen immediately
+      showPreloader();
+
+      // Allow the browser to paint the loader
+      // before starting navigation
+      window.requestAnimationFrame(function () {
+
+        window.requestAnimationFrame(function () {
+
+          window.location.assign(destination.href);
+
+        });
+
+      });
+
+    });
+
+
+    // ==================================
+    // REFRESH / PAGE UNLOAD
+    // ==================================
+
+    window.addEventListener(
+      "beforeunload",
+      showPreloader
+    );
+
+
+    // Handle browser back/forward cache
+    window.addEventListener("pageshow", function (event) {
+
+      if (event.persisted) {
+
+        navigationStarted = false;
+
+        hidePreloader();
+
+      }
+
+    });
+
+  }
 
   // ---- Accessible, viewport-aware mobile navigation ----
   var toggle = document.querySelector(".nav-toggle");
