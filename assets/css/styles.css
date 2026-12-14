@@ -35,10 +35,14 @@
 }
 
 @font-face {
-  font-family: "Noto Kufi Arabic";
-  src: url("../fonts/noto-kufi-arabic-variable.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Far Khodkar";
+
+  src:
+    url("../fonts/far-khodkar.woff2") format("woff2"),
+    url("../fonts/far-khodkar.woff") format("woff");
+
   font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -94,7 +98,7 @@
   --font-en-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
   --font-en-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
 
-  --font-fa-serif: "Noto Kufi Arabic", sans-serif;
+  --font-fa-display: "Far Khodkar", "Vazirmatn", sans-serif;
   --font-fa-sans: "Vazirmatn", "Tahoma", sans-serif;
 
   /* Spacing (8px system) */
@@ -148,17 +152,18 @@ html[lang="fa"] body {
   font-family: var(--font-fa-sans);
   font-size: 16px;
 }
-html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3,
+/* Persian Display Typography */
 html[lang="fa"] h1,
 html[lang="fa"] h2,
-html[lang="fa"] h3,
 html[lang="fa"] .serif,
 html[lang="fa"] .display {
-  font-family: var(--font-fa-serif);
-  font-weight: 600;
+  font-family: var(--font-fa-display);
+  font-weight: 400;
+  font-synthesis: none;
   line-height: 1.4;
   letter-spacing: 0;
 }
+
 /* New */
 html[lang="fa"] .latin {
   font-family: var(--font-en-sans);
@@ -319,7 +324,7 @@ a:hover { color: var(--accent-hover); }
   line-height: 1.2;
   white-space: nowrap;
 }
-html[lang="fa"] .nav-name { font-family: var(--font-fa-serif); }
+
 .nav-name .sub {
   display: block;
   font-size: 0.72rem;
@@ -694,7 +699,7 @@ html[lang="fa"] .nav-name { font-family: var(--font-fa-serif); }
   line-height: 1;
   padding-top: 2px;
 }
-html[lang="fa"] .pub-year { font-family: var(--font-fa-serif); }
+
 .pub-body h3 {
   font-size: 1.05rem;
   line-height: 1.5;
@@ -1245,7 +1250,7 @@ html[lang="fa"] .pub-year { font-family: var(--font-fa-serif); }
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--line);
 }
-html[lang="fa"] .pub-year-heading { font-family: var(--font-fa-serif); }
+
 .pub-year-heading .pub-count {
   font-size: 0.78rem;
   font-weight: 400;
@@ -2160,4 +2165,78 @@ html[lang^="en"] .site-preloader__status-fa {
     width: 100%;
     transform: none;
   }
+}
+
+
+/* Persian UI Elements */
+html[lang="fa"] .pub-year,
+html[lang="fa"] .pub-year-heading {
+  font-family: var(--font-fa-sans);
+}
+
+/* English Content Inside Persian Pages */
+html[lang="fa"] .pub-body [dir="ltr"],
+html[lang="fa"] .pub-archive-body [dir="ltr"] {
+  font-family: var(--font-en-sans);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Navbar - Persian Name */
+html[lang="fa"] .nav-name {
+  font-family: var(--font-fa-display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.8;
+  padding-block: 0.08em;
+  overflow: visible;
+}
+
+html[lang="fa"] .nav-name .sub {
+  font-family: var(--font-fa-sans);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* Teaching Page - Heading Sizes */
+html[lang="fa"] body:has(.course-level-title) .page-header h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+html[lang="fa"] .course-level-title h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* People Page - Heading Sizes */
+html[lang="fa"] body:has(.people-directory) .page-header h1 {
+  font-size: clamp(2.6rem, 5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+html[lang="fa"] .people-section-label h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Persian Member Names */
+html[lang="fa"] #people .person h3,
+html[lang="fa"] .people-directory .profile-card h3,
+html[lang="fa"] .alumni-grid .alumni-item h3 {
+  font-family: var(--font-fa-display);
+  font-size: clamp(1.4rem, 2vw, 1.6rem);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.75;
+}
+
+/* Section Spacing */
+#contact .section-title,
+html[lang="fa"] #biography .section-title {
+  margin-bottom: var(--sp-3);
 }
